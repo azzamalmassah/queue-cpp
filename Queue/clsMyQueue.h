@@ -12,7 +12,7 @@ public:
 
 		void push(T value) {
 			_MyList.InsertAtEnd(value);
-			return;
+			
 		}
 
 
@@ -22,18 +22,20 @@ public:
 	
 	};
 
-		T Size() {
+		int Size() {
 			return _MyList.Size();
 		}
 
 		T front() {
+			if (IsEmpty())return;
 			return _MyList.GetItem(0);
 		}
 		T back() {
-			
+			if (IsEmpty())return;
 			return _MyList.GetItem(Size() - 1);
 		}
 		void pop() {
+			if (IsEmpty())return;
 			_MyList.DeleteFirstNode();
 		}
 		bool IsEmpty() {
@@ -52,11 +54,11 @@ public:
 		void InsertAfter(int index,T value) {
 			 _MyList.InsertAfter(index, value);
 		}
-		void InsertAtFront(int value) {
+		void InsertAtFront(T value) {
 			 _MyList.InsertAtBeginning(value);
 		}
 		void Clear() {
-			return _MyList.Clear();
+			 _MyList.Clear();
 		}
 		void InsertAtBack(T value) {
 			 _MyList.InsertAtEnd(value);
